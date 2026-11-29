@@ -31,7 +31,7 @@ public class JmsConfig {
             MessageConverter messageConverter) {
 
         JmsTemplate template = new JmsTemplate(connectionFactory);
-        
+
         template.setMessageConverter(messageConverter);
 
         return template;
@@ -61,6 +61,7 @@ public class JmsConfig {
         configurer.configure(factory, connectionFactory);
 
         factory.setPubSubDomain(true);
+        factory.setConcurrency("1");
 
         return factory;
     }
