@@ -27,7 +27,7 @@ public class CommandeConsumer {
                 commande.getId(), commande.getClient());
     }
 
-    @JmsListener(destination = "${app.queue.commandes}")
+    //@JmsListener(destination = "${app.queue.commandes}")
     public void recevoirCommande(Message message) {
         System.out.println("Message reçu : " + message);
     }
